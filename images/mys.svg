@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Čierna herná myš">
+  <rect width="400" height="240" fill="#ffffff"/>
+  <ellipse cx="200" cy="200" rx="110" ry="12" fill="#000" opacity=".1"/>
+  <path d="M130 120 Q130 50 200 50 Q270 50 270 120 L270 150 Q270 195 200 195 Q130 195 130 150 Z" fill="#1f2937"/>
+  <path d="M200 50 V110" stroke="#0b1220" stroke-width="3"/>
+  <path d="M130 120 H270" stroke="#0b1220" stroke-width="3"/>
+  <rect x="192" y="70" width="16" height="30" rx="8" fill="#f59e0b"/>
+  <path d="M175 160 q25 15 50 0" stroke="#374151" stroke-width="3" fill="none"/>
+</svg>

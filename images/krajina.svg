@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Hmlistá lúka s veľkým stromom, koňom a tmavým autom">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb4b8"/><stop offset="1" stop-color="#c9d6d4"/></linearGradient></defs>
+  <rect width="640" height="400" fill="url(#sky)"/>
+  <g fill="#7f9a98" opacity=".6"><circle cx="90" cy="190" r="60"/><circle cx="170" cy="200" r="70"/><circle cx="520" cy="200" r="80"/><circle cx="600" cy="190" r="60"/></g>
+  <rect y="270" width="640" height="130" fill="#46604f"/>
+  <rect x="350" y="40" width="38" height="240" fill="#2f3b2e"/>
+  <g fill="#334a3a"><circle cx="370" cy="80" r="90"/><circle cx="300" cy="110" r="70"/><circle cx="440" cy="110" r="75"/></g>
+  <g stroke="#2a3a2c" stroke-width="5"><path d="M0 285H640M0 310H640"/><path d="M60 270V330M180 270V330M300 270V330M420 270V330M540 270V330"/></g>
+  <g fill="#1b2420"><ellipse cx="90" cy="300" rx="34" ry="18"/><rect x="62" y="305" width="6" height="40"/><rect x="108" y="305" width="6" height="40"/><path d="M110 285 l18 -34 l10 8 l-8 30z"/><circle cx="132" cy="250" r="9"/></g>
+  <path d="M280 330 Q290 292 340 288 L430 286 Q470 292 490 328 Z" fill="#0f172a"/>
+  <path d="M310 296 L350 290 L420 290 L450 304 L300 306Z" fill="#334155"/>
+  <circle cx="330" cy="332" r="16" fill="#020617"/><circle cx="450" cy="332" r="16" fill="#020617"/>
+  <rect x="478" y="316" width="12" height="4" fill="#f97316"/>
+</svg>
