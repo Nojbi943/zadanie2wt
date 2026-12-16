@@ -1,0 +1,31 @@
+/* ==========================================================================
+   screen-768.css – načíta sa pri šírke okna 481 – 768 px (tablet na výšku)
+   CSS3 vlastnosti: grid-template-columns, gap, border-radius, box-shadow,
+   transform, transition, aspect-ratio, clamp().
+   ========================================================================== */
+:root {
+  --gutter: 24px;
+  --header-h: 64px;
+  --container: 100%;
+}
+
+.layout { gap: 32px; padding-top: 32px; }
+
+/* navigácia je v jednom riadku */
+.site-nav ul { gap: 0 16px; }
+
+/* karty: 2 stĺpce (CSS Grid) */
+.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.card { box-shadow: 0 1px 2px rgba(20, 33, 61, .06); }
+.hero h1, .hero h2 { font-size: 2rem; }               /* 32 px */
+.article h1 { font-size: 2rem; }
+.article-body h2 { font-size: 1.5rem; }
+.article-figure img { width: min(100%, 400px); }
+
+/* Najpopulárnejšie pod obsahom, na celú šírku */
+.popular { padding: 20px 24px; border-radius: 12px; }
+
+/* zmeny.html */
+#sekcia_zmena h1 { font-size: 2em; }
+.changes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1em; }
+.compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }

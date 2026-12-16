@@ -1,0 +1,41 @@
+/* comments.css – sekcia komentárov (samostatný súbor, funguje s Tailwind aj base.css verziou) */
+.comments {
+  --c-primary: #14213d; --c-accent: #0f766e; --c-accent-dark: #0b5c56;
+  --c-border: #d5dce7; --c-muted: #4b5563; --c-error: #b42318; --c-highlight: #f59e0b;
+  max-width: 70ch;
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px solid var(--c-border);
+}
+.comments h2 { margin: 0 0 16px; font-size: 1.5rem; }
+.comments-form { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+.comments-field { display: flex; flex-direction: column; gap: 4px; }
+.comments-field label { font-weight: 700; }
+.comments-field input,
+.comments-field textarea {
+  font: inherit; padding: 10px 12px; min-height: 44px;
+  border: 1px solid var(--c-border); border-radius: 8px; background: #fff; color: inherit;
+}
+.comments-field textarea { min-height: 120px; resize: vertical; }
+.comments-field input:focus-visible,
+.comments-field textarea:focus-visible,
+.comments-submit:focus-visible { outline: 3px solid var(--c-highlight); outline-offset: 2px; }
+.comments-field [aria-invalid="true"] { border-color: var(--c-error); }
+.comments-hint { font-size: .875rem; color: var(--c-muted); }
+.comments-error { font-size: .875rem; color: var(--c-error); min-height: 1.2em; }
+.comments-submit {
+  align-self: flex-start; min-height: 44px; padding: 0 20px; font: inherit; font-weight: 700;
+  color: #fff; background: var(--c-accent); border: 0; border-radius: 8px; cursor: pointer;
+}
+.comments-submit:hover { background: var(--c-accent-dark); }
+.comments-submit:disabled { opacity: .5; cursor: not-allowed; }
+.comments-status { min-height: 1.4em; font-weight: 600; }
+.comments-status[data-type="ok"] { color: var(--c-accent-dark); }
+.comments-status[data-type="error"] { color: var(--c-error); }
+.comments-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.comment { padding: 14px 16px; background: #fff; border: 1px solid var(--c-border); border-radius: 10px; }
+.comment-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin-bottom: 6px; }
+.comment-author { font-weight: 700; color: var(--c-primary); }
+.comment-date { font-size: .875rem; color: var(--c-muted); }
+.comment-body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comments-more { margin-top: 14px; }

@@ -1,0 +1,36 @@
+/* ==========================================================================
+   screen-1440.css – načíta sa pri šírke okna nad 1024 px (notebook, desktop, napr. 1440 × 900)
+   CSS3 vlastnosti: grid-template-columns, repeat(auto-fit, minmax()), clamp(),
+   gap, position: sticky, box-shadow, border-radius, transition.
+   ========================================================================== */
+:root {
+  --gutter: 40px;
+  --header-h: 64px;
+  --container: 1280px;
+}
+
+.layout:not(.layout--single) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: clamp(32px, 4vw, 64px);
+  padding-top: 32px;
+}
+.layout--single { padding-top: 32px; }
+.site-nav ul { gap: 0 32px; }
+
+.cards { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 24px; }
+.card { box-shadow: 0 1px 2px rgba(20, 33, 61, .06); transition: box-shadow .2s ease; }
+.card:hover { box-shadow: 0 8px 24px rgba(20, 33, 61, .12); }
+.hero h1, .hero h2 { font-size: 2.5rem; line-height: 1.2; }   /* 40/48 */
+.article h1 { font-size: 2.5rem; }
+.article-body h2 { font-size: 1.75rem; }
+.article-body { font-size: 1.0625rem; }
+
+.popular { position: sticky; top: calc(var(--header-h) + 24px); padding: 24px; }
+.popular-title { font-size: 1.375rem; }
+
+/* zmeny.html */
+#sekcia_zmena h1 { font-size: 2.35em; }
+.changes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1em; }
+.compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }

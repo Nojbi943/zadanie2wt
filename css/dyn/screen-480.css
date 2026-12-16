@@ -1,0 +1,46 @@
+/* ==========================================================================
+   screen-480.css – načíta sa pri šírke okna do 480 px (mobil, napr. 360 × 740)
+   CSS3 vlastnosti: custom properties, flexbox, grid, border-radius, box-shadow,
+   transition, calc()/clamp(), position: sticky/absolute.
+   ========================================================================== */
+:root {
+  --gutter: 16px;
+  --header-h: 56px;
+  --container: 100%;
+}
+
+/* hamburger menu (len ak beží JavaScript – inak zostane menu viditeľné) */
+.js .nav-toggle { display: inline-flex; }
+.js .site-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 8px var(--gutter) 16px;
+  background: var(--primary-soft);
+  border-top: 1px solid rgba(255, 255, 255, .15);
+  box-shadow: 0 16px 24px rgba(0, 0, 0, .3);
+}
+.js .site-nav.is-open { display: block; }
+.js .site-nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+.js .site-nav a {
+  width: 100%;
+  padding: 0 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, .15);
+}
+html:not(.js) .header-inner { flex-wrap: wrap; padding-top: 4px; padding-bottom: 4px; }
+
+/* jednostĺpcové rozloženie */
+.layout { gap: 24px; padding-top: 24px; }
+.cards { grid-template-columns: 1fr; gap: 16px; }
+.hero h1, .hero h2 { font-size: 1.75rem; }          /* 28 px */
+.article h1 { font-size: 1.75rem; }
+.article-body h2 { font-size: 1.25rem; }
+.popular { padding: 16px; border-radius: 12px; }
+
+/* zmeny.html */
+#sekcia_zmena h1 { font-size: 1.6em; }
+.changes-grid { grid-template-columns: 1fr; }
+.compare { grid-template-columns: 1fr; }
+.size-controls-row { flex-direction: column; align-items: flex-start; }
