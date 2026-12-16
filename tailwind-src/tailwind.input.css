@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Bajtovňa – Tailwind vstup. Výstup: ../css/tailwind.css  (npm run build:css) */
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+    scroll-padding-top: 80px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply m-0 flex min-h-screen flex-col bg-surface font-sans text-[17px] leading-[1.65] text-ink;
+  }
+
+  h1, h2, h3 {
+    @apply font-head font-bold text-primary;
+  }
+
+  a {
+    @apply text-inherit;
+  }
+
+  :focus-visible {
+    @apply rounded outline outline-[3px] outline-offset-[3px] outline-highlight;
+  }
+
+  ::selection {
+    @apply bg-accent text-white;
+  }
+}
+
+@layer components {
+  .skip-link {
+    @apply absolute left-4 top-[-64px] z-[300] min-h-[44px] rounded-b-lg bg-highlight px-4 py-3 font-bold text-primary no-underline;
+  }
+  .skip-link:focus {
+    @apply top-0;
+  }
+
+  .brand {
+    @apply inline-flex min-h-[44px] items-center gap-2 font-head text-xl font-bold text-white no-underline;
+  }
+  .brand-mark {
+    @apply grid h-8 w-8 place-items-center rounded-lg bg-accent font-serif text-xl leading-none;
+  }
+
+  /* hamburger – zapína sa len keď beží JS a okno je do 480 px */
+  .nav-toggle {
+    @apply hidden h-11 w-11 items-center justify-center rounded-lg border-2 border-white/45 bg-transparent p-0 text-white;
+  }
+  .js .nav-toggle {
+    @apply max-sm:inline-flex;
+  }
+  .nav-toggle-bars,
+  .nav-toggle-bars::before,
+  .nav-toggle-bars::after {
+    @apply block h-[3px] w-[22px] rounded-sm bg-current transition-transform duration-200;
+    content: "";
+  }
+  .nav-toggle-bars {
+    @apply relative;
+  }
+  .nav-toggle-bars::before,
+  .nav-toggle-bars::after {
+    @apply absolute left-0;
+  }
+  .nav-toggle-bars::before { top: -7px; }
+  .nav-toggle-bars::after { top: 7px; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars { background: transparent; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav-panel {
+    @apply max-sm:absolute max-sm:left-0 max-sm:right-0 max-sm:top-full max-sm:border-t max-sm:border-white/15 max-sm:bg-primary-soft max-sm:px-4 max-sm:pb-4 max-sm:pt-2 max-sm:shadow-[0_16px_24px_rgba(0,0,0,.3)];
+  }
+  .js .nav-panel:not(.is-open) {
+    @apply max-sm:hidden;
+  }
+  html:not(.js) .nav-inner {
+    @apply max-sm:flex-wrap;
+  }
+
+  .nav-link {
+    @apply inline-flex min-h-[44px] w-full items-center border-b-[3px] border-transparent px-3 text-base font-bold text-white no-underline hover:border-highlight sm:w-auto;
+  }
+  .js .nav-link {
+    @apply max-sm:border-b max-sm:border-white/15 max-sm:px-2;
+  }
+  .nav-link[aria-current="page"] {
+    @apply border-highlight;
+  }
+
+  /* nie len farba: kategória má aj symbol (štvorček) */
+  .eyebrow {
+    @apply inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[.06em] text-accent;
+  }
+  .eyebrow::before {
+    @apply h-2 w-2 bg-current;
+    content: "";
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

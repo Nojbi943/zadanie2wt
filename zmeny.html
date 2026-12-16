@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Čo sme zmenili a prečo | Bajtovňa</title>
+  <meta name="description" content="Prehľad zmien z pohľadu UI/UX a prístupnosti webu pre používateľov so zdravotným znevýhodnením.">
+  <meta name="theme-color" content="#14213d">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <!-- úloha 5(c): dynamické načítanie CSS podľa šírky obrazovky (480 / 768 / 1024 / 1440) -->
+  <script src="js/responsive-css.js"></script>
+  <script src="js/nav.js" defer></script>
+  <!-- úloha 5(a), 5(b) -->
+  <script src="js/text-size.js" defer></script>
+  <script src="js/image-zoom.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#obsah">Preskočiť na obsah</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Bajtovňa – domov">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>Bajtovňa</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="hlavne-menu" aria-label="Otvoriť menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="hlavne-menu" aria-label="Hlavná navigácia">
+        <ul>
+          <li><a href="index.html">Novinky</a></li>
+          <li><a href="/vypis-udajov">Články</a></li>
+          <li><a href="index.html#onas">O nás</a></li>
+          <li><a href="zmeny.html" aria-current="page">Zmeny</a></li>
+          <li><a href="/insert">Pridať článok</a></li>
+          <li><a href="/vypis-udajov">Výpis údajov</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah" class="layout layout--single">
+    <section id="sekcia_zmena" aria-labelledby="zmena-nadpis">
+      <header>
+        <h1 id="zmena-nadpis">Čo sme zmenili a prečo</h1>
+        <p class="intro">Bajtovňu sme navrhli tak, aby ju pohodlne používal každý, vrátane ľudí so zrakovým či motorickým znevýhodnením. Nižšie nájdete vykonané zmeny (UI/UX a prístupnosť) a ovládanie veľkosti obsahu tejto sekcie.</p>
+      </header>
+
+      <div class="panel size-controls" role="group" aria-labelledby="ovladanie-nadpis">
+        <h2 id="ovladanie-nadpis">sekcia_zmena: ovládanie veľkosti obsahu</h2>
+        <div class="size-controls-row">
+          <div class="size-buttons">
+            <button class="btn" type="button" data-size-action="smaller" aria-label="Zmenšiť obsah">A−</button>
+            <button class="btn" type="button" data-size-action="reset" aria-label="Pôvodná veľkosť obsahu">A</button>
+            <button class="btn" type="button" data-size-action="bigger" aria-label="Zväčšiť obsah">A+</button>
+          </div>
+          <div class="size-slider">
+            <label for="velkost-posuvnik">Posuvník:</label>
+            <input id="velkost-posuvnik" type="range" data-size-slider>
+            <output data-size-output for="velkost-posuvnik">100 %</output>
+          </div>
+        </div>
+        <p class="sr-only" role="status" aria-live="polite" data-size-status></p>
+
+        <h3>Ako zmeniť veľkosť (3 spôsoby)</h3>
+        <ol class="extras" style="list-style:decimal">
+          <li><strong>Tlačidlá:</strong> A− zmenší, A vráti pôvodnú veľkosť, A+ zväčší (po 10 %).</li>
+          <li><strong>Klávesové skratky:</strong> <kbd>Alt</kbd> + <kbd>↑</kbd> alebo <kbd>Alt</kbd> + <kbd>+</kbd> zväčší, <kbd>Alt</kbd> + <kbd>↓</kbd> alebo <kbd>Alt</kbd> + <kbd>−</kbd> zmenší, <kbd>Alt</kbd> + <kbd>0</kbd> vráti pôvodnú veľkosť.</li>
+          <li><strong>Posuvník:</strong> potiahnutím nastavíte veľkosť od 80 % do 200 %.</li>
+        </ol>
+        <p class="hint">Mení sa písmo, medzery aj obrázok v tejto sekcii. Voľba sa zapamätá v prehliadači.</p>
+      </div>
+
+      <section aria-labelledby="zoznam-zmien">
+        <h2 id="zoznam-zmien">Zoznam zmien</h2>
+        <ol class="changes-grid" style="margin-top:.75em">
+          <li class="change">
+            <div class="change-head"><span class="change-num" aria-hidden="true">1</span><h3>Kontrast textu</h3></div>
+            <p>Sivé popisky a kategórie (v pôvodnom návrhu svetlosivé na bielej) sme nahradili tmavými farbami z palety. Kontrast textu je nad 4,5 : 1 (WCAG AA).</p>
+            <p class="who">Pomáha: slabozrakým, ľuďom s poruchou farebného videnia a pri čítaní na slnku.</p>
+          </li>
+          <li class="change">
+            <div class="change-head"><span class="change-num" aria-hidden="true">2</span><h3>Viditeľný focus</h3></div>
+            <p>Každý odkaz, tlačidlo a posuvník má pri ovládaní klávesnicou 3 px oranžový obrys. Pridali sme aj odkaz „Preskočiť na obsah“.</p>
+            <p class="who">Pomáha: ľuďom, ktorí nepoužívajú myš (motorické znevýhodnenie, čítačky, spínače).</p>
+          </li>
+          <li class="change">
+            <div class="change-head"><span class="change-num" aria-hidden="true">3</span><h3>Dotykové plochy</h3></div>
+            <p>Ovládacie prvky (menu, tlačidlá, odkazy v zozname) majú minimálne 44 × 44 px a dostatočné medzery.</p>
+            <p class="who">Pomáha: ľuďom s trasom rúk, väčšími prstami a všetkým na mobile.</p>
+          </li>
+          <li class="change">
+            <div class="change-head"><span class="change-num" aria-hidden="true">4</span><h3>Čitateľnosť</h3></div>
+            <p>Text má 17 px, riadkovanie 1,65 a riadok najviac cca 70 znakov. Dlhý odsek článku sme rozdelili nadpismi a kratšími odsekmi.</p>
+            <p class="who">Pomáha: ľuďom s dyslexiou, poruchou pozornosti a slabším zrakom.</p>
+          </li>
+          <li class="change">
+            <div class="change-head"><span class="change-num" aria-hidden="true">5</span><h3>Alt texty obrázkov</h3></div>
+            <p>Každý obrázok má zmysluplný popis, aby ho prečítala čítačka obrazovky.</p>
+            <p class="who">Pomáha: nevidiacim a slabozrakým používateľom.</p>
+          </li>
+          <li class="change">
+            <div class="change-head"><span class="change-num" aria-hidden="true">6</span><h3>Nie len farba</h3></div>
+            <p>Kategórie majú text aj symbol (■), poradie v rebríčku je číslo, aktuálna stránka v menu je podčiarknutá a označená aria-current.</p>
+            <p class="who">Pomáha: ľuďom s poruchou farebného videnia.</p>
+          </li>
+          <li class="change">
+            <div class="change-head"><span class="change-num" aria-hidden="true">7</span><h3>Responzívne rozloženie</h3></div>
+            <p>Návrh sme vytvorili pre 360, 768, 1024 a 1440 px. Príslušné CSS súbory (480, 768, 1024, 1440) dynamicky načítava JavaScript.</p>
+            <p class="who">Pomáha: používateľom mobilov aj veľkých monitorov, bez bočného posúvania.</p>
+          </li>
+          <li class="change">
+            <div class="change-head"><span class="change-num" aria-hidden="true">8</span><h3>Sémantická štruktúra</h3></div>
+            <p>Stránky používajú header, nav, main, article, aside a footer, správne poradie nadpisov a lang="sk".</p>
+            <p class="who">Pomáha: čítačkám obrazovky (rýchla navigácia podľa oblastí a nadpisov).</p>
+          </li>
+          <li class="change">
+            <div class="change-head"><span class="change-num" aria-hidden="true">9</span><h3>Zmena veľkosti obsahu</h3></div>
+            <p>Veľkosť písma aj obrázka v tejto sekcii zmeníte tlačidlami, posuvníkom alebo klávesmi. Voľba sa zapamätá a oznámi čítačke.</p>
+            <p class="who">Pomáha: slabozrakým a každému, kto potrebuje väčšie písmo.</p>
+          </li>
+          <li class="change">
+            <div class="change-head"><span class="change-num" aria-hidden="true">10</span><h3>Zväčšenie obrázka</h3></div>
+            <p>Obrázok sa po kliknutí, klávese Enter alebo tlačidle zväčší 2× a zobrazí v strede obrazovky. Esc alebo klik ho zatvorí.</p>
+            <p class="who">Pomáha: slabozrakým pri skúmaní detailov.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="dalsie-zmeny">
+        <h2 id="dalsie-zmeny">Ďalšie úpravy</h2>
+        <ul class="extras" style="margin-top:.5em">
+          <li>Hamburger menu na mobile (<code>aria-expanded</code>, zatvorenie klávesom Esc).</li>
+          <li>Zvýraznenie karty článku pri prechode myšou aj pri focuse z klávesnice, vypnuté pri <code>prefers-reduced-motion</code>.</li>
+          <li>Obrázky sú lokálne (SVG), takže stránka funguje aj offline a rýchlo sa načíta.</li>
+          <li>Novinky, recenzie a ostatné články sa načítavajú z databázy a dajú sa vyhľadávať a filtrovať.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="wireframe-nadpis">
+        <h2 id="wireframe-nadpis">Návrh: pred a po</h2>
+        <div class="compare" style="margin-top:.75em">
+          <figure>
+            <img src="optimalisation/wireframe-povodny/Home_1440.png" alt="Pôvodný sivý wireframe domovskej stránky pri šírke 1440 px" loading="lazy">
+            <figcaption>Pôvodný wireframe (Home, 1440 px)</figcaption>
+          </figure>
+          <figure>
+            <img src="optimalisation/wireframe-optimalizovany/Home_1440.png" alt="Optimalizovaný návrh domovskej stránky s farbami, obrázkami a značkami kategórií pri šírke 1440 px" loading="lazy">
+            <figcaption>Optimalizovaný návrh (Home, 1440 px)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="obrazok-nadpis">
+        <h2 id="obrazok-nadpis">Zväčšenie obrázka</h2>
+        <p>Kliknite na obrázok, vyberte ho klávesom Tab a stlačte Enter, alebo použite tlačidlo. Obrázok sa zväčší 2× a zobrazí v strede obrazovky. Zavriete ho klikom, tlačidlom alebo klávesom Esc.</p>
+        <figure class="zoom-figure" style="margin-top:.75em">
+          <img class="zoom-thumb" src="images/krajina.svg" width="640" height="400"
+               alt="Hmlistá lúka s veľkým stromom, koňom pri plote a tmavým autom"
+               role="button" tabindex="0" aria-pressed="false" data-zoom-image>
+          <button class="btn" type="button" data-zoom-trigger aria-pressed="false"
+                  data-label-off="Zväčšiť 2× a vycentrovať" data-label-on="Zavrieť zväčšený obrázok">Zväčšiť 2× a vycentrovať</button>
+        </figure>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Bajtovňa · Technika bez zbytočného šumu</p>
+    <p>Aktuálne načítané CSS podľa šírky okna: <code data-css-tier>…</code></p>
+  </footer>
+</body>
+</html>
